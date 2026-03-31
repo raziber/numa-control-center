@@ -1,51 +1,196 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
- <meta charset="UTF-8">
- <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <title>Numa Control Center</title>
- <!-- Tailwind CSS for sleek, dark styling -->
- <script src="https://cdn.tailwindcss.com"></script>
- <!-- Inline SVG Favicon -->
- <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦾</text></svg>">
- 
- <script>
- tailwind.config = {
- theme: {
- extend: {
- colors: {
- black: '#050505',
- panel: '#111111',
- accent: '#00ffcc'
- }
- }
- }
- }
- </script>
- <style>
- body {
- background-color: #050505;
- color: #e5e5e5;
- font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
- }
- .glass-panel {
- background: rgba(17, 17, 17, 0.7);
- backdrop-filter: blur(10px);
- border: 1px solid #222;
- }
- .btn-hover-fx {
- transition: all 0.2s ease;
- }
- .btn-hover-fx:hover {
- border-color: #00ffcc;
- box-shadow: 0 0 15px rgba(0, 255, 204, 0.15);
- transform: translateY(-2px);
- }
- .btn-hover-fx:active {
- transform: translateY(0);
- }
- </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Numa Control Center</title>
+    <!-- Tailwind CSS for sleek, dark styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inline SVG Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦾</text></svg>">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        black: '#050505',
+                        panel: '#111111',
+                        accent: '#00ffcc'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #050505;
+            color: #e5e5e5;
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+        .glass-panel {
+            background: rgba(17, 17, 17, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid #222;
+        }
+        .btn-hover-fx {
+            transition: all 0.2s ease;
+        }
+        .btn-hover-fx:hover {
+            border-color: #00ffcc;
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.15);
+            transform: translateY(-2px);
+        }
+        .btn-hover-fx:active {
+            transform: translateY(0);
+        }
+    </style>
 </head>
-<body>
+<body class="min-h-screen flex items-center justify-center p-8">
+
+    <div class="glass-panel rounded-2xl p-10 w-full max-w-4xl shadow-2xl relative overflow-hidden">
+        <!-- Decorative top accent line -->
+        <div class="absolute top-0 left-0 w-full h-1 bg-accent shadow-[0_0_10px_#00ffcc]"></div>
+
+        <!-- Status Indicator (Moved to panel corner for desktop) -->
+        <div class="absolute top-8 right-10 flex items-center gap-2 bg-neutral-900 border border-neutral-800 rounded-full px-4 py-2 cursor-help shadow-lg" title="True ping requires a local backend">
+            <div class="w-2.5 h-2.5 rounded-full bg-yellow-500 opacity-75" id="status-dot"></div>
+            <span class="text-xs text-neutral-400 font-mono tracking-wider" id="status-label">SYS READY</span>
+        </div>
+
+        <div class="text-center mb-12">
+            <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-neutral-900 border border-neutral-700 mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#00ffcc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18.5 7.5 12 14v7"/>
+                    <path d="M16 3.5 18.5 6 22 2.5"/>
+                    <path d="m5.5 7.5 6.5 6.5"/>
+                    <path d="M8 3.5 5.5 6 2 2.5"/>
+                    <path d="M12 14a2 2 0 0 1-2-2 2 2 0 0 1 4 0 2 2 0 0 1-2 2z"/>
+                </svg>
+            </div>
+            <h1 class="text-4xl font-bold tracking-wider text-white">NUMA</h1>
+            <p class="text-neutral-500 text-sm mt-2 uppercase tracking-widest">OpenClaw Control Unit</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-10">
+            
+            <!-- Left Column: Primary Actions -->
+            <div class="space-y-4">
+                <!-- Enable Dashboard Tunnel -->
+                <button onclick="copyCommand('ssh -N -L 18789:127.0.0.1:18789 razi@100.72.76.121', 'tunnel-btn-text')" class="btn-hover-fx w-full bg-neutral-900 border border-neutral-800 rounded-xl p-5 flex items-center text-left group">
+                    <div class="bg-neutral-800 p-3 rounded-lg mr-4 group-hover:bg-neutral-700 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent"><path d="M2 12h3M19 12h3M12 2v3M12 19v3M5.5 5.5l2.5 2.5M16 16l2.5 2.5M5.5 18.5l2.5-2.5M16 8l2.5-2.5"/></svg>
+                    </div>
+                    <div class="flex-grow">
+                        <h2 class="font-semibold text-white text-lg">Enable Tunnel</h2>
+                        <p class="text-neutral-400 text-sm mt-1 font-mono">Port 18789 forwarding</p>
+                    </div>
+                    <span id="tunnel-btn-text" class="text-xs text-neutral-500 font-medium tracking-wide">COPY CMD</span>
+                </button>
+
+                <!-- Direct SSH Access -->
+                <div class="flex gap-2">
+                    <button onclick="copyCommand('ssh razi@100.72.76.121', 'ssh-btn-text')" class="btn-hover-fx flex-grow bg-neutral-900 border border-neutral-800 rounded-xl p-5 flex items-center text-left group">
+                        <div class="bg-neutral-800 p-3 rounded-lg mr-4 group-hover:bg-neutral-700 transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-neutral-300"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+                        </div>
+                        <div class="flex-grow">
+                            <h2 class="font-semibold text-white text-lg">Direct SSH</h2>
+                            <p class="text-neutral-400 text-sm mt-1 font-mono">razi@100.72.76.121</p>
+                        </div>
+                        <span id="ssh-btn-text" class="text-xs text-neutral-500 font-medium tracking-wide">COPY CMD</span>
+                    </button>
+                    
+                    <!-- OS Native SSH Link -->
+                    <a href="ssh://razi@100.72.76.121" title="Open in default terminal" class="btn-hover-fx w-20 bg-neutral-900 border border-neutral-800 rounded-xl flex items-center justify-center group">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-neutral-500 group-hover:text-accent"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                    </a>
+                </div>
+
+                <div class="h-px bg-neutral-800 my-2 w-full"></div>
+
+                <!-- Open Dashboard -->
+                <a href="http://localhost:18789" target="_blank" class="btn-hover-fx w-full bg-neutral-900 border border-neutral-800 rounded-xl p-5 flex items-center text-left group block">
+                    <div class="bg-neutral-800 p-3 rounded-lg mr-4 group-hover:bg-neutral-700 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                    </div>
+                    <div class="flex-grow">
+                        <h2 class="font-semibold text-white text-lg">Open Dashboard</h2>
+                        <p class="text-neutral-400 text-sm mt-1 font-mono">localhost:18789</p>
+                    </div>
+                    <span class="text-xs text-neutral-500 font-medium tracking-wide">OPEN ↗</span>
+                </a>
+            </div>
+
+            <!-- Right Column: Quick Commands Section -->
+            <div class="border border-neutral-800 rounded-xl p-6 bg-black/40 flex flex-col h-full">
+                <h3 class="text-sm text-neutral-500 font-semibold uppercase tracking-wider mb-5 flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                    Quick Commands
+                </h3>
+                <div class="grid grid-cols-1 gap-3 flex-grow">
+                    <!-- Start OpenClaw Gateway -->
+                    <button onclick="copyCommand('systemctl --user start openclaw-gateway.service', 'cmd-start')" class="btn-hover-fx bg-neutral-900 border border-neutral-800 rounded-lg p-4 text-left group flex items-center justify-between">
+                        <span class="text-sm text-neutral-300 group-hover:text-white transition-colors font-medium">Start Gateway</span>
+                        <span id="cmd-start" class="text-xs text-neutral-600 font-mono">COPY CMD</span>
+                    </button>
+                    <!-- Logs -->
+                    <button onclick="copyCommand('openclaw logs --follow', 'cmd-logs')" class="btn-hover-fx bg-neutral-900 border border-neutral-800 rounded-lg p-4 text-left group flex items-center justify-between">
+                        <span class="text-sm text-neutral-300 group-hover:text-white transition-colors font-medium">View Logs</span>
+                        <span id="cmd-logs" class="text-xs text-neutral-600 font-mono">COPY CMD</span>
+                    </button>
+                    <!-- Probe Gateway -->
+                    <button onclick="copyCommand('openclaw gateway probe', 'cmd-probe')" class="btn-hover-fx bg-neutral-900 border border-neutral-800 rounded-lg p-4 text-left group flex items-center justify-between">
+                        <span class="text-sm text-neutral-300 group-hover:text-white transition-colors font-medium">Probe Gateway</span>
+                        <span id="cmd-probe" class="text-xs text-neutral-600 font-mono">COPY CMD</span>
+                    </button>
+                    <!-- Update -->
+                    <button onclick="copyCommand('openclaw update', 'cmd-update')" class="btn-hover-fx bg-neutral-900 border border-neutral-800 rounded-lg p-4 text-left group flex items-center justify-between">
+                        <span class="text-sm text-neutral-300 group-hover:text-white transition-colors font-medium">Update OpenClaw</span>
+                        <span id="cmd-update" class="text-xs text-neutral-600 font-mono">COPY CMD</span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+        
+        <div class="mt-10 text-center">
+            <p class="text-xs text-neutral-600 font-mono" id="status-text">SYSTEM STANDBY</p>
+        </div>
+    </div>
+
+    <script>
+        function copyCommand(text, elementId) {
+            // Create a temporary textarea to copy from
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            
+            try {
+                // Execute copy command
+                document.execCommand('copy');
+                
+                // Update UI to show success
+                const span = document.getElementById(elementId);
+                const originalText = span.innerText;
+                span.innerText = "COPIED!";
+                span.classList.add('text-accent');
+                
+                document.getElementById('status-text').innerText = "COMMAND COPIED TO CLIPBOARD";
+                
+                // Reset after 2 seconds
+                setTimeout(() => {
+                    span.innerText = originalText;
+                    span.classList.remove('text-accent');
+                    document.getElementById('status-text').innerText = "SYSTEM STANDBY";
+                }, 2000);
+            } catch (err) {
+                console.error('Failed to copy text', err);
+            } finally {
+                document.body.removeChild(textarea);
+            }
+        }
+    </script>
 </body>
 </html>
